@@ -1,3 +1,5 @@
+# P4 NETLAB - main 组件依赖清单
+# 声明 ESP-IDF 版本要求、ESP32-P4 Function EV Board BSP 与 ESP-Hosted 组件依赖。
 ## IDF Component Manager Manifest File
 dependencies:
   ## Required IDF version

@@ -1,3 +1,10 @@
+/*
+ * P4 NETLAB - 应用入口
+ * 文件: main.c
+ *
+ * 初始化 NVS / 配置 / 时间与网络事件循环，启动显示、PPA 旋转、LVGL 界面，并创建以太网与无线/SD 后台初始化任务。
+ */
+
 #include <stdio.h>
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"

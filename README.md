@@ -60,22 +60,31 @@
 ├── doc/
 │   └── AGENT.md                # 原始产品/UI 需求规格
 └── main/
+    ├── CMakeLists.txt          # main 组件源文件注册与头文件搜索路径
+    ├── idf_component.yml       # BSP / ESP-Hosted 组件依赖
     ├── main.c                  # 启动、显示/旋转/PPA 配置、后台初始化
-    ├── ui.c / ui.h             # 竖屏中文 UI、页面/弹窗/键盘/下拉栏/定时刷新
-    ├── ui_font_14/16/20/24.c   # 生成的中文点阵字体（含 ASCII）
-    ├── eth_sniffer.c/.h        # 以太网 EMAC 抓包、ARP、PCAP、协议解析
-    ├── wifi_sniffer.c/.h       # Wi-Fi 扫描、STA 连接、lwIP 数据抓包、ARP
-    ├── ble_sniffer.c/.h        # BLE 广播扫描、GATT 浏览/数据抓包
-    ├── usb_sniffer.c/.h        # USB Host 枚举、端点捕获
-    ├── sniffer_common.c/.h     # 公共命令/事件队列、接口状态汇总
-    ├── config.c/.h             # NVS 配置（网络、Wi-Fi、云端、BLE 收藏等）
-    ├── alerts.c/.h             # 告警环形缓冲与 CSV
-    ├── storage.c/.h            # SD 卡挂载/格式化/导入导出/日志
-    ├── cloud_monitor.c/.h      # ICMP/TCP/HTTP 云监测
-    ├── net_utils.c/.h          # IPv4 / 主机名校验与格式化
-    ├── time_utils.c/.h         # RTC/运行时间
-    └── oui.c/.h                # MAC OUI 厂商查询
+    ├── ui/
+    │   ├── ui.c / ui.h         # 竖屏中文 UI、页面/弹窗/键盘/下拉栏/定时刷新
+    │   └── fonts/
+    │       └── ui_font_14/16/20/24.c  # 生成的中文点阵字体（含 ASCII）
+    ├── capture/
+    │   ├── sniffer_common.c/.h # 公共命令/事件队列、接口状态汇总
+    │   ├── eth_sniffer.c/.h    # 以太网 EMAC 抓包、ARP、PCAP、协议解析
+    │   ├── wifi_sniffer.c/.h   # Wi-Fi 扫描、STA 连接、lwIP 数据抓包、ARP
+    │   ├── ble_sniffer.c/.h    # BLE 广播扫描、GATT 浏览/数据抓包
+    │   └── usb_sniffer.c/.h    # USB Host 枚举、端点捕获
+    ├── services/
+    │   ├── config.c/.h         # NVS 配置（网络、Wi-Fi、云端、BLE 收藏等）
+    │   ├── storage.c/.h        # SD 卡挂载/格式化/导入导出/日志
+    │   ├── alerts.c/.h         # 告警环形缓冲与 CSV
+    │   └── cloud_monitor.c/.h  # ICMP/TCP/HTTP 云监测
+    └── utils/
+        ├── net_utils.c/.h      # IPv4 / 主机名校验与格式化
+        ├── time_utils.c/.h     # RTC/运行时间
+        └── oui.c/.h            # MAC OUI 厂商查询
 ```
+
+`main/` 下所有源文件、头文件、构建脚本和依赖清单开头均带有模块职责注释；各模块通过 `INCLUDE_DIRS` 保持扁平 `#include "xxx.h"` 引用方式。
 
 ## 开发环境与构建
 
