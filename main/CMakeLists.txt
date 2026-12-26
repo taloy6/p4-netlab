@@ -1,0 +1,22 @@
+idf_component_register(
+    SRCS "main.c"
+         "ui.c"
+         "sniffer_common.c"
+         "eth_sniffer.c"
+         "wifi_sniffer.c"
+         "ble_sniffer.c"
+         "usb_sniffer.c"
+         "storage.c"
+         "config.c"
+         "alerts.c"
+         "oui.c"
+         "net_utils.c"
+         "time_utils.c"
+         "cloud_monitor.c"
+         "ui_font_14.c"
+         "ui_font_16.c"
+         "ui_font_20.c"
+         "ui_font_24.c"
+    INCLUDE_DIRS "."
+    REQUIRES esp_eth esp_wifi esp_event esp_netif nvs_flash bt usb esp_hosted lwip
+)

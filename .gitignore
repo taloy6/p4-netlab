@@ -1,0 +1,10 @@
+# build / ESP-IDF generated files
+build/
+managed_components/
+sdkconfig.old
+
+# editor / tool caches
+.cache/
+.vscode/
+__pycache__/
+*.pyc
